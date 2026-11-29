@@ -75,7 +75,7 @@ section { padding: 3rem 0; }
   padding: 0.6rem 1.2rem;
   border-radius: var(--radius);
   background: var(--accent);
-  color: #0f1117;
+  color: var(--bg);
   font-weight: 600;
   text-decoration: none;
 }
@@ -118,6 +118,37 @@ article:hover {
   border-radius: 999px;
   border: 1px solid var(--muted);
   color: var(--muted);
+}
+
+.info-tag {
+  color: var(--accent);
+  padding: 4px 10px;
+  font-size: 1.5rem;
+  background-color: var(--bg);
+  outline: none;
+  border: none;
+  anchor-name: --my-trigger;
+}
+
+div#info-bubble {
+  background-color: var(--bg);
+  color: var(--accent);
+  border-radius: var(--radius);
+  border-width: 2px;
+}
+
+[popover] {
+  position: fixed;
+  position-anchor: --my-trigger;
+  margin: 0;
+  inset: auto;
+  top: calc(anchor(top) - 8px);
+  left: calc(anchor(right) + 8px);
+}
+
+.icon-resize {
+  font-size: 2rem;
+  padding: 5px;
 }
 
 .card-links a { margin-right: 1rem; }

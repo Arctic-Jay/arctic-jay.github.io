@@ -3,7 +3,6 @@
 
 const grid = document.getElementById("project-grid");
 const modal = document.getElementById("prjModal");
-const mdClose = document.getElementById("mClose");
 
 function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
@@ -43,7 +42,7 @@ function renderProject(project, index) {
   card.append(
     el("div", { className: "card-body" }, [
       el("h3", { textContent: project.title }),
-      el("p", { textContent: project.description }),
+      el("p", { textContent: project.shortDescription }),
       tags,
       links,
     ])
@@ -53,10 +52,57 @@ function renderProject(project, index) {
 }
 
 
-async function openProjectInDepth(project) {
-  modal.style.display = "block";
-}
 
+const prjTitle = document.getElementById("mpTitle");
+const prjInfo = document.getElementById("mpInfo");
+
+async function openProjectInDepth(project) {
+
+  prjInfo.innerHTML = "";
+
+  const tags = el(
+    "ul",
+    { className: "tags" },
+    (project.tags || []).map((tag) => el("li", { textContent: tag }))
+  );
+
+  const links = el("div", { className: "card-links" });
+  if (project.repo) {
+    links.append(el("a", { href: project.repo, textContent: "Source", rel: "noopener" }));
+  }
+  if (project.demo) {
+    links.append(el("a", { href: project.demo, textContent: "Live demo", rel: "noopener" }));
+  }
+
+  const desc = el("div", {textContent: "Description:"}, 
+    (project.description || []).map((paragraph) => el("p", {textContent: paragraph }))
+  )
+
+  prjInfo.append(el("div", {className: "modal-header"}, [
+    el("span", {id: "mClose", className: "close", innerHTML: '&times;'}),
+    el("h2", {textContent: project.title})
+  ]));
+
+  prjInfo.append(el("div", {className: "modal-body"}, [
+    el("p", {textContent: `Goal / Objective: ${project.goal}`}),
+    el("p", {textContent: `Role: ${project.role}`}),
+    desc,
+  ]));
+
+  prjInfo.append(el("div", {className: "modal-footer"}, [
+    tags, 
+    links,
+  ]));
+
+  modal.style.display = "block";
+
+  const mdClose = document.getElementById("mClose");
+
+  // When the user clicks on <span> (x), close the modal
+  mdClose.onclick = function() {
+    modal.style.display = "none";
+  }
+}
 
 async function loadProjects() {
   try {
@@ -82,14 +128,8 @@ grid.addEventListener("click", (event) => {
   if (!card || !grid.contains(card)) return;
 
   const project = projects[Number(card.dataset.index)];
-  console.log(project);
   openProjectInDepth(project); // your existing modal code
 });
-
-// When the user clicks on <span> (x), close the modal
-mdClose.onclick = function() {
-  modal.style.display = "none";
-}
 
 // When the user clicks anywhere outside of the modal, close it
 window.onclick = function(event) {

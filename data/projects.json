@@ -1,8 +1,24 @@
 [
   {
     "title": "project title",
-    "description": "short project description",
-    "LD": "",
+    "goal": "",
+    "role": "",
+    "shortDescription": "short project description",
+    "description": ["None of us had ever participated in a game jam before so it was an opportunity to try something new and see what we could accomplish when given 48 hours to build a game, along with being able to build connections. The game was made with a team of 5, and I had the main role of being a programmer. The main parts that I made were the arena, health bars, & game trailer, I also assisted others whenever they required help or had a problem that I knew how to solve.",
+  "There were a few challenges that I had faced during development of the game like the location of files, creating a tile map with collision, and just learning how unity works in general, but those were due to me having never used Unity before. One problem I had with the tile map was the players disappearing behind certain tiles, this was fixed by adjusting the “Order in Layer” so the characters had a higher value than the tile map.",
+"I learned quite a bit from this with both the tutorials/presentations they had and the time our team spent working on the game. "],
+    "tags": ["JavaScript", "SQL"],
+    "repo": "",
+    "demo": "",
+    "image": "",
+    "imageAlt": ""
+  },
+  {
+    "title": "project title 2",
+    "goal": "",
+    "role": "",
+    "shortDescription": "short project description",
+    "description": [],
     "tags": ["JavaScript", "SQL"],
     "repo": "",
     "demo": "",

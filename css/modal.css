@@ -37,6 +37,12 @@
 /* Modal Body */
 .modal-body { padding: 2px 16px; }
 
+/* Modal Footer */
+.modal-footer {
+  padding: 2px 16px;
+  color: white;
+}
+
 /* Modal Content */
 .modal-content {
   position: relative;
