@@ -128,7 +128,7 @@ article.prjCard:hover {
 .skills li p {
   color: var(--text);
   margin-bottom: 8px;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 1px solid #5eead594;
 }
 
 .info-tag {
@@ -162,7 +162,32 @@ div.info-bubble {
   padding: 5px;
 }
 
-.skLevel {float: right;}
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-body h3 { margin: 0; }
+
+.status-bubble {
+  padding: 8px 14px;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;                
+}
+
+.In-progress {
+  color: #ff9b3b;
+}
+
+.Completed {
+  color: #00ff00d5;
+}
+
+.skLevel {float: right; color: var(--muted); font-size: small;}
 
 .card-links a { margin-right: 1rem; }
 

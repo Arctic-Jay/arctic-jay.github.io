@@ -16,12 +16,10 @@ function renderSkill(skill) {
         "ul",
         { className: "skills" },
         (skill.skills).map((sk) => el("li", {}, [
-            el("span", {className: "skLevel", textContent: sk.level}),
+            el("span", {className: "skLevel", textContent: sk.level === 1 ? "Beginner" : sk.level === 2 ? "Intermediate" : sk.level === 3 ? "Advanced" : sk.level === 4 ? "Expert" : ""}),
             el("p", {textContent: sk.name})
         ]))
     );
-    console.log(skill);
-    console.log(sList)
 
     card.append(
         el("div", { className: "card-body" }, [

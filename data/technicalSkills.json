@@ -3,6 +3,27 @@
         "name": "Programming Languages",
         "skills": [
             {
+                "name": "JavaScript",
+                "level": 3
+            },
+            {
+                "name": "Java",
+                "level": 2
+            },
+            {
+                "name": "C#",
+                "level": 2
+            },
+            {
+                "name": "SQL",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Frontend",
+        "skills": [
+            {
                 "name": "HTML5",
                 "level": 3
             },
@@ -11,24 +32,57 @@
                 "level": 3
             },
             {
-                "name": "JavaScript",
-                "level": 3
-            },
-            {
-                "name": "Java",
-                "level": 3
-            },
-            {
-                "name": "C#",
-                "level": 3
-            },
-            {
-                "name": "SQL",
-                "level": 3
-            },
-            {
                 "name": "TypeScript",
                 "level": 2
+            },
+            {
+                "name": "React",
+                "level": 2
+            },
+            {
+                "name": "Flowbite-React",
+                "level": 2
+            },
+            {
+                "name": "Bootstrap",
+                "level": 2
+            },
+            {
+                "name": "Next.js",
+                "level": 2
+            },
+            {
+                "name": "Tailwind CSS",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Backend",
+        "skills": [
+            {
+                "name": "Node.js",
+                "level": 2
+            },
+            {
+                "name": "-- Joi Validation",
+                "level": ""
+            },
+            {
+                "name": "-- TypeORM",
+                "level": ""
+            },
+            {
+                "name": "-- Express.js",
+                "level": ""
+            },
+            {
+                "name": "-- Joi Validation",
+                "level": ""
+            },
+            {
+                "name": "-- JSON Web Tokens",
+                "level": ""
             }
         ]
     },
@@ -36,8 +90,28 @@
         "name": "Tools",
         "skills": [
             {
-                "name": "",
-                "level": ""
+                "name": "Unity",
+                "level": 1
+            },
+            {
+                "name": "Oracle",
+                "level": 2
+            },
+            {
+                "name": "Supabase",
+                "level": 2
+            },
+            {
+                "name": "Microsoft Access",
+                "level": 3
+            },
+            {
+                "name": "Visual Studio Code",
+                "level": 3
+            },
+            {
+                "name": "Visual Studio 2022",
+                "level": 2
             }
         ]
     }

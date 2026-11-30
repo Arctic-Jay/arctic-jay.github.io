@@ -39,9 +39,20 @@
 
 /* Modal Footer */
 .modal-footer {
-  padding: 2px 16px;
+  padding: 16px;
   color: white;
 }
+
+.modal-img {
+  width: 10%;
+  height: auto;
+}
+
+.modal-img:hover {
+  width: 25%;
+  height: auto;
+}
+
 
 /* Modal Content */
 .modal-content {

@@ -17,9 +17,9 @@ function renderProject(project, index) {
   const card = el("article", { className: "card prjCard" });
   card.dataset.index = index;
 
-  if (project.image) {
+  if (project.image[0]) {
     card.append(el("img", {
-      src: project.image,
+      src: project.image[0],
       alt: project.imageAlt || `Screenshot of ${project.title}`,
       loading: "lazy",
     }));
@@ -41,7 +41,10 @@ function renderProject(project, index) {
 
   card.append(
     el("div", { className: "card-body" }, [
-      el("h3", { textContent: project.title }),
+      el("div", { className: "card-title-row" }, [
+        el("h3", { textContent: project.title }),
+        el("span", { className: `status-bubble ${project.status}`, textContent: project.status }),
+      ]),
       el("p", { textContent: project.shortDescription }),
       tags,
       links,
@@ -66,6 +69,17 @@ async function openProjectInDepth(project) {
     (project.tags || []).map((tag) => el("li", { textContent: tag }))
   );
 
+  if (project.image[0]) {
+    project.image.forEach((image) => {
+      prjInfo.append(el("img", {
+        src: image,
+        alt: project.imageAlt || `Screenshot of ${project.title}`,
+        loading: "lazy",
+        className: "modal-img",
+      }));
+    })
+  }
+
   const links = el("div", { className: "card-links" });
   if (project.repo) {
     links.append(el("a", { href: project.repo, textContent: "Source", rel: "noopener" }));
@@ -74,23 +88,24 @@ async function openProjectInDepth(project) {
     links.append(el("a", { href: project.demo, textContent: "Live demo", rel: "noopener" }));
   }
 
-  const desc = el("div", {textContent: "Description:"}, 
-    (project.description || []).map((paragraph) => el("p", {textContent: paragraph }))
+  const desc = el("div", { textContent: "Description:" },
+    (project.description || []).map((paragraph) => el("p", { textContent: paragraph }))
   )
 
-  prjInfo.append(el("div", {className: "modal-header"}, [
-    el("span", {id: "mClose", className: "close", innerHTML: '&times;'}),
-    el("h2", {textContent: project.title})
+  prjInfo.append(el("div", { className: "modal-header" }, [
+    el("span", { id: "mClose", className: "close", innerHTML: '&times;' }),
+    el("h2", { textContent: project.title })
   ]));
 
-  prjInfo.append(el("div", {className: "modal-body"}, [
-    el("p", {textContent: `Goal / Objective: ${project.goal}`}),
-    el("p", {textContent: `Role: ${project.role}`}),
+  prjInfo.append(el("div", { className: "modal-body" }, [
+    el("p", { textContent: `Goal / Objective: ${project.goal}` }),
+    el("p", { textContent: `Role: ${project.role}` }),
+    el("p", { textContent: `Status: ${project.status}` }),
     desc,
   ]));
 
-  prjInfo.append(el("div", {className: "modal-footer"}, [
-    tags, 
+  prjInfo.append(el("div", { className: "modal-footer" }, [
+    tags,
     links,
   ]));
 
@@ -99,7 +114,7 @@ async function openProjectInDepth(project) {
   const mdClose = document.getElementById("mClose");
 
   // When the user clicks on <span> (x), close the modal
-  mdClose.onclick = function() {
+  mdClose.onclick = function () {
     modal.style.display = "none";
   }
 }
@@ -132,7 +147,7 @@ grid.addEventListener("click", (event) => {
 });
 
 // When the user clicks anywhere outside of the modal, close it
-window.onclick = function(event) {
+window.onclick = function (event) {
   if (event.target == modal) {
     modal.style.display = "none";
   }

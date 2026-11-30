@@ -20,7 +20,7 @@ popover2.addEventListener('toggle', (event) => {
 
         hideTimer = setTimeout(() => {
             popover2.hidePopover();
-        }, 3000);
+        }, 4000);
     }
 });
 
