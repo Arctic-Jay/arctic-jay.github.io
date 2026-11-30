@@ -1,13 +1,25 @@
-const popover = document.getElementById('info-bubble');
+const popover1 = document.getElementById('prj-info-bubble');
+const popover2 = document.getElementById('skill-info-bubble');
 let hideTimer;
 
-popover.addEventListener('toggle', (event) => {
+popover1.addEventListener('toggle', (event) => {
     if (event.newState === 'open') {
         // Clear any existing timer if triggered multiple times
         clearTimeout(hideTimer);
 
         hideTimer = setTimeout(() => {
-            popover.hidePopover();
+            popover1.hidePopover();
+        }, 3000);
+    }
+});
+
+popover2.addEventListener('toggle', (event) => {
+    if (event.newState === 'open') {
+        // Clear any existing timer if triggered multiple times
+        clearTimeout(hideTimer);
+
+        hideTimer = setTimeout(() => {
+            popover2.hidePopover();
         }, 3000);
     }
 });

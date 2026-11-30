@@ -14,7 +14,7 @@ function el(tag, props = {}, children = []) {
 let projects = [];
 
 function renderProject(project, index) {
-  const card = el("article", { className: "card" });
+  const card = el("article", { className: "card prjCard" });
   card.dataset.index = index;
 
   if (project.image) {

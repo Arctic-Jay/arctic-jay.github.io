@@ -31,14 +31,17 @@
     <section id="about">
       <h1>About me</h1>
       <p>
-        **About me goes here**
+        I’m Alexander Haberstock, a junior programmer and a 2nd year Computer Systems Technology student at Saskatchewan Polytechnic. I’m aiming to specialize in operational technologies, database, or software development whether it’s websites, applications, or games. My interest in programming was first discovered through robotics and Code Bullet, an Australian YouTuber who builds AI that learns to play games.
+      </p>
+      <p>
+        I enjoy hardware assembly, building software that may or may not be useful, tinkering/experimenting with technology, and solving/creating problems.
       </p>
     </section>
 
     <section id="projects">
       
-      <h1>Projects<button class="info-tag bi-info-circle" popovertarget="info-bubble"></button></h1>
-      <div id="info-bubble" popover>Click on a project to see more information</div>
+      <h1>Projects<button class="info-tag bi-info-circle" popovertarget="prj-info-bubble"></button></h1>
+      <div id="prj-info-bubble" class="info-bubble" popover>Click on a project to see more information</div>
       <div id="project-grid" class="grid" aria-live="polite">
         <p>Loading projects...</p>
       </div>
@@ -49,7 +52,11 @@
     </div>
 
     <section id="skills">
-      <h1>Skills</h1>
+      <h1>Skills<button class="info-tag bi-info-circle" popovertarget="skill-info-bubble"></button></h1>
+      <div id="skill-info-bubble" class="info-bubble" popover>Skill level rating from 1 (beginner) - 5 (expert)</div>
+      <div id="skill-grid" class="grid" aria-live="polite">
+        <p>Loading skills...</p>
+      </div>
     </section>
 
     <section id="contact">
@@ -68,5 +75,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/skills.js"></script>
 </body>
 </html>

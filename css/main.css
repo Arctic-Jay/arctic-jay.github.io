@@ -94,7 +94,7 @@ section { padding: 3rem 0; }
   overflow: hidden;
 }
 
-article:hover {
+article.prjCard:hover {
   outline-color: var(--accent);
   outline-width: 3px;
   outline-style: ridge;
@@ -120,6 +120,17 @@ article:hover {
   color: var(--muted);
 }
 
+.skills {
+  list-style: none;
+  padding: 0;
+}
+
+.skills li p {
+  color: var(--text);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--muted);
+}
+
 .info-tag {
   color: var(--accent);
   padding: 4px 10px;
@@ -130,7 +141,7 @@ article:hover {
   anchor-name: --my-trigger;
 }
 
-div#info-bubble {
+div.info-bubble {
   background-color: var(--bg);
   color: var(--accent);
   border-radius: var(--radius);
@@ -139,7 +150,7 @@ div#info-bubble {
 
 [popover] {
   position: fixed;
-  position-anchor: --my-trigger;
+  position-anchor: auto;
   margin: 0;
   inset: auto;
   top: calc(anchor(top) - 8px);
@@ -150,6 +161,8 @@ div#info-bubble {
   font-size: 2rem;
   padding: 5px;
 }
+
+.skLevel {float: right;}
 
 .card-links a { margin-right: 1rem; }
 

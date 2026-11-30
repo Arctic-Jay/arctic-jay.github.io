@@ -1,0 +1,44 @@
+[
+    {
+        "name": "Programming Languages",
+        "skills": [
+            {
+                "name": "HTML5",
+                "level": 3
+            },
+            {
+                "name": "CSS",
+                "level": 3
+            },
+            {
+                "name": "JavaScript",
+                "level": 3
+            },
+            {
+                "name": "Java",
+                "level": 3
+            },
+            {
+                "name": "C#",
+                "level": 3
+            },
+            {
+                "name": "SQL",
+                "level": 3
+            },
+            {
+                "name": "TypeScript",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Tools",
+        "skills": [
+            {
+                "name": "",
+                "level": ""
+            }
+        ]
+    }
+]
