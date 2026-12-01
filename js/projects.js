@@ -69,6 +69,24 @@ async function openProjectInDepth(project) {
     (project.tags || []).map((tag) => el("li", { textContent: tag }))
   );
 
+  const links = el("div", { className: "card-links" });
+  if (project.repo) {
+    links.append(el("a", { href: project.repo, textContent: "Source", rel: "noopener" }));
+  }
+  if (project.demo) {
+    links.append(el("a", { href: project.demo, textContent: "Live demo", rel: "noopener" }));
+  }
+
+  const desc = el("div", { innerHTML: "<u><b>Description:</b></u>" },
+    (project.description || []).map((paragraph) => el("p", { textContent: paragraph }))
+  )
+
+  prjInfo.append(el("div", { className: "modal-header" }, [
+    el("span", { id: "mClose", className: "close", innerHTML: '&times;' }),
+    el("h2", { style: "margin-bottom: 8px;", textContent: project.title }),
+    el("p", { style: "margin-bottom: 8px; color: var(--muted);", textContent: project.type })
+  ]));
+
   if (project.image[0]) {
     project.image.forEach((image) => {
       prjInfo.append(el("img", {
@@ -80,27 +98,9 @@ async function openProjectInDepth(project) {
     })
   }
 
-  const links = el("div", { className: "card-links" });
-  if (project.repo) {
-    links.append(el("a", { href: project.repo, textContent: "Source", rel: "noopener" }));
-  }
-  if (project.demo) {
-    links.append(el("a", { href: project.demo, textContent: "Live demo", rel: "noopener" }));
-  }
-
-  const desc = el("div", { textContent: "Description:" },
-    (project.description || []).map((paragraph) => el("p", { textContent: paragraph }))
-  )
-
-  prjInfo.append(el("div", { className: "modal-header" }, [
-    el("span", { id: "mClose", className: "close", innerHTML: '&times;' }),
-    el("h2", { textContent: project.title })
-  ]));
-
   prjInfo.append(el("div", { className: "modal-body" }, [
-    el("p", { textContent: `Goal / Objective: ${project.goal}` }),
-    el("p", { textContent: `Role: ${project.role}` }),
-    el("p", { textContent: `Status: ${project.status}` }),
+    el("p", { innerHTML: `<u><b>Goal / Objective:</b></u> ${project.goal}` }),
+    el("p", { innerHTML: `<u><b>Role:</b></u> ${project.role}` }),
     desc,
   ]));
 
@@ -117,6 +117,12 @@ async function openProjectInDepth(project) {
   mdClose.onclick = function () {
     modal.style.display = "none";
   }
+
+  document.querySelectorAll('.modal-img').forEach(img => {
+    img.addEventListener('click', () => {
+      img.classList.toggle('enlarged');
+    });
+  });
 }
 
 async function loadProjects() {

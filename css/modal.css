@@ -46,11 +46,17 @@
 .modal-img {
   width: 10%;
   height: auto;
+  cursor: zoom-in;
 }
 
-.modal-img:hover {
-  width: 25%;
-  height: auto;
+.modal-img.enlarged {
+  position: fixed;
+  transition: transform 0.3s ease;
+  width: auto;
+  height: 60%;
+  object-fit: contain;
+  background-color: black;
+  cursor: zoom-out;
 }
 
 

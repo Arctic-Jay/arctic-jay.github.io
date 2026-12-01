@@ -24,5 +24,47 @@ popover2.addEventListener('toggle', (event) => {
     }
 });
 
+function renderExperience(experience) {
+    const card = el("article", { className: "card", style: "margin: 10px;" });
+
+    const desc = el("div", {},
+    (experience.description || []).map((paragraph) => el("p", { textContent: paragraph }))
+  )
+
+    card.append(
+        el("div", { className: "card-body" }, [
+            el("div", { className: "card-title-row" }, [
+                el("h3", { textContent: experience.name }),
+                el("span", {className: "exp-dur", textContent: experience.duration}),
+            ]),
+            el("p", { style: "color: #5eead594;", textContent: experience.type}),
+            desc,
+        ])
+    );
+
+    return card;
+}
+
+const exp = document.getElementById("experience");
+let experiences = [];
+
+async function loadProjects() {
+    try {
+        const response = await fetch("data/experience.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        experiences = await response.json();
+
+        exp.append(...experiences.map(renderExperience));
+
+    } catch (error) {
+        console.error("Could not load projects:", error);
+    }
+}
+
+loadProjects();
+
+
+
+
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -175,8 +175,15 @@ div.info-bubble {
 .status-bubble {
   padding: 8px 14px;
   font-weight: bold;
-  font-size: 14px;
+  font-size: 11px;
   white-space: nowrap;                
+}
+
+.exp-dur {
+  padding: 8px 14px;
+  font-size: 14px;
+  white-space: nowrap;    
+  color: #5eead594;            
 }
 
 .In-progress {

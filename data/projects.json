@@ -1,6 +1,7 @@
 [
   {
     "title": "Head Over Heels",
+    "type": "Video Game | Group Project | September 2026",
     "goal": "Create a game for the Sept 18, 2026, Saskatoon Game Jam",
     "role": "Programmer",
     "status": "Completed",
@@ -16,15 +17,35 @@
   },
   {
     "title": "Landmark Tracker",
-    "goal": "",
+    "type": "Mobile Application | School Project | June 2026",
+    "goal": "to make a mobile app that had 2+ Activities, 2+ Layout files, and choose 3 things from a list that the app would utilize in which I chose Location/GPS, File based storage, & Camera.",
     "role": "Programmer & Designer",
     "status": "Completed",
-    "shortDescription": "short project description",
-    "description": [],
+    "shortDescription": "Follow your coordinates until you reach the landmark where you can take a picture.",
+    "description": ["The goal of this project was to make a mobile app that had 2+ Activities, 2+ Layout files, and choose 3 things from a list that the app would utilize in which I chose Location/GPS, File based storage, & Camera. This project was completed solo as a final project for an Android programming class using Android Studio.",
+  "There were a few challenges with the main ones coming from the camera. We weren’t taught how to implement a camera activity in class, so it required manual research to use and due to my choice of using a JSON file for file-based storage, it brought up another problem of storing the picture. I was able to resolve this problem by converting the image into a byte array, then encoding that byte array into a base64 string to store in the JSON file.",
+"Although I was able to have a working project, I would change how I was storing the image if I was able to do it again as the way it uses is inefficient and quickly increases the file size with each image added so I would look for a way to store it in way that wouldn’t take up as much storage on the phone."],
     "tags": ["Java", "Android Studio"],
     "repo": "",
     "demo": "",
     "image": ["/assets/images/projects/LandmarkTracker/LT1.png", "/assets/images/projects/LandmarkTracker/LT2.png", "/assets/images/projects/LandmarkTracker/LT3.png", "/assets/images/projects/LandmarkTracker/LT4.png"],
+    "imageAlt": ""
+  },
+  {
+    "title": "Saskpolytech Dice Gamehub",
+    "type": "Web Application | School Project | June 2026",
+    "goal": "To gain experience in systems analysis, design, implementation, and documentation. You will work as a team to apply project processes and develop analysis and design models. You will perform system development, create a software and implementation plan, and prepare a user manual",
+    "role": "Programmer",
+    "status": "Completed",
+    "shortDescription": "A game hub that made to give students an mock experience of working for a client. Includes multiple game like Pig, Craps, Yahtzee, etc.",
+    "description": ["This project is a web application built using Vite. It features a modular structure with dedicated sections for components, library logic, and example implementations. It was completed as a team and was used to give us experience as quoted by the Saskpolytech website, “You will gain experience in systems analysis, design, implementation, and documentation. You will work as a team to apply project processes and develop analysis and design models. You will perform system development, create a software and implementation plan, and prepare a user manual.”",
+  "The parts I had worked on include the profile page, Yahtzee count page & both pig pages. Each story was done by a group of 2 people, with one person being the pilot/driver (developer who actively writes the code) and the other would be the co-pilot/navigator (developer who reviews each line for strategic direction, potential issues, and improvements) with the positions being swapped each day to give us experience with both positions.",
+"Although I had faced some challenges during this project, very few of them had to do with the programming and more of them had to do with stuff that is done outside of programming like client meetings, daily scrums, & presenting the project.",
+"I had learned quite a bit from this class, especially with the mock client meetings that we hosted although I do need to work on improving my communication / talking skills during the meetings as this will help me a lot during future client meetings and just talking with other people."],
+    "tags": ["JavaScript", "HTML", "CSS", "Bootstrap 5", "Cypress", "Git"],
+    "repo": "https://github.com/CaArvay/COSA_Year_End_Project",
+    "demo": "",
+    "image": ["/assets/images/projects/DiceGamehub/DGh1.png", "/assets/images/projects/DiceGamehub/YahtzeePhoto0.png", "/assets/images/projects/DiceGamehub/YahtzeePhoto1.png"],
     "imageAlt": ""
   }
 ]
