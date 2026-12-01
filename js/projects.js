@@ -77,7 +77,7 @@ async function openProjectInDepth(project) {
     links.append(el("a", { href: project.demo, textContent: "Live demo", rel: "noopener" }));
   }
 
-  const desc = el("div", { innerHTML: "<u><b>Description:</b></u>" },
+  const desc = el("div", { innerHTML: "<b style='color: #5eead5e7'>Description:</b>" },
     (project.description || []).map((paragraph) => el("p", { textContent: paragraph }))
   )
 
@@ -99,8 +99,8 @@ async function openProjectInDepth(project) {
   }
 
   prjInfo.append(el("div", { className: "modal-body" }, [
-    el("p", { innerHTML: `<u><b>Goal / Objective:</b></u> ${project.goal}` }),
-    el("p", { innerHTML: `<u><b>Role:</b></u> ${project.role}` }),
+    el("p", { innerHTML: `<b style='color: #5eead5e7'>Goal / Objective:</b> ${project.goal}` }),
+    el("p", { innerHTML: `<b style='color: #5eead5e7'>Role:</b> ${project.role}` }),
     desc,
   ]));
 
